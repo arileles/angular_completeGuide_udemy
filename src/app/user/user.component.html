@@ -1,0 +1,8 @@
+<div>
+  <button (click)="onSelectUser()">
+    <img [src]= "imagePath"
+    [alt] = "selectUser.name">
+    <!-- o [] no atributo faz o valor ser dinâmico, se esta dentro de um tag o {{}} é que deixa dinâmico -->
+    <span>{{ selectUser.name }}</span>
+  </button>
+</div>
