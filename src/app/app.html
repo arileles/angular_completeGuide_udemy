@@ -1,3 +1,31 @@
-<app-header></app-header>
+<app-header />
 
-<main><ul id="usuarios"><li><app-user /></li></ul></main>
+<main>
+  <ul id="users">
+    <li>
+      <app-user [avatar]="users[0].avatar" [name]="users[0].name" [id]="users[0].id"
+        (select)="eventoRecebidoFilho($event)" />
+      <!-- por causa do app-user o Angular sabe que precisa ver a classe com nome user.component.ts que tem o  selector: 'app-user' e vê que há um @Input()
+        Então o Angular entende:👉 “Ah, eu devo pegar usuario.name do pai e injetar no @Input() name do filho.”
+
+      O $event é uma palavra-chave especial do Angular usada em templates para acessar o valor emitido por um evento
+        -->
+    </li>
+    <li>
+      <app-user [avatar]="users[1].avatar" [name]="users[1].name" [id]="users[1].id"
+        (select)="eventoRecebidoFilho($event)" />
+    </li>
+    <li>
+      <app-user [avatar]="users[2].avatar" [name]="users[2].name" [id]="users[2].id"
+        (select)="eventoRecebidoFilho($event)" />
+    </li>
+    <li>
+      <app-user [avatar]="users[3].avatar" [name]="users[3].name" [id]="users[3].id"
+        (select)="eventoRecebidoFilho($event)" />
+    </li>
+  </ul>
+
+  <div>
+    <app-task [name]="selectedUser?.name" [id]="selectedUser?.id" [avatar]="selectedUser?.avatar"></app-task>
+  </div>
+</main>
