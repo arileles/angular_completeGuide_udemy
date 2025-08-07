@@ -2,30 +2,25 @@
 
 <main>
   <ul id="users">
-    <li>
-      <app-user [avatar]="users[0].avatar" [name]="users[0].name" [id]="users[0].id"
-        (select)="eventoRecebidoFilho($event)" />
-      <!-- por causa do app-user o Angular sabe que precisa ver a classe com nome user.component.ts que tem o  selector: 'app-user' e vê que há um @Input()
-        Então o Angular entende:👉 “Ah, eu devo pegar usuario.name do pai e injetar no @Input() name do filho.”
-
-      O $event é uma palavra-chave especial do Angular usada em templates para acessar o valor emitido por um evento
-        -->
+    <!-- versão com @if (versões mais novas mais não tanto assim) precisa importar os métodos na classe nesse caso
+    @for (user of users; track user.id) {-->
+    <li *ngFor="let user of users">
+      <app-user [userSelecionado]="idSelecionado === user.id" [user]="user" (select)="eventoRecebidoFilho($event)" />
     </li>
-    <li>
-      <app-user [avatar]="users[1].avatar" [name]="users[1].name" [id]="users[1].id"
-        (select)="eventoRecebidoFilho($event)" />
-    </li>
-    <li>
-      <app-user [avatar]="users[2].avatar" [name]="users[2].name" [id]="users[2].id"
-        (select)="eventoRecebidoFilho($event)" />
-    </li>
-    <li>
-      <app-user [avatar]="users[3].avatar" [name]="users[3].name" [id]="users[3].id"
-        (select)="eventoRecebidoFilho($event)" />
-    </li>
+    <!-- por causa do app-user o Angular sabe que precisa ver a classe com nome user.component.ts que tem o  selector: 'app-user' e vê que há um @Input() Então o Angular entende:👉 “Ah, eu devo pegar usuario.name do pai e injetar no @Input() name do filho.”
+          O $event é uma palavra-chave especial do Angular usada em templates para acessar o valor emitido por um evento-->
+    <!-- }-->
   </ul>
 
+  <!-- versão com @if (versões mais novas mais não tanto assim), precisa importar os métodos na classe nesse caso
+  @if (selectedUser) {-->
   <div>
-    <app-task [name]="selectedUser?.name" [id]="selectedUser?.id" [avatar]="selectedUser?.avatar"></app-task>
+    <app-tasks *ngIf="selectedUser; else fallback" [userId]="selectedUser?.id" [name]="selectedUser?.name"></app-tasks>
   </div>
+  <!--}@else {-->
+  <ng-template #fallback>
+    <p>Escolha um usuário para ver suas tarefas!</p>
+  </ng-template>
+  <!--}-->
+
 </main>

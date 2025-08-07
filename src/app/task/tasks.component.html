@@ -1,0 +1,22 @@
+<section id="tasks">
+  <header>
+    <h2>{{ name }} tarefa</h2>
+    <menu>
+      <button (click)= "adionaOutroComponente()">Adicionar Tarefa</button>
+    </menu>
+  </header>
+
+  @if (adicionaOutroComponente === true) {
+      <new-task (cancelaAdd)="cancelaAddComponente()"></new-task>
+  }
+
+  <ul>
+    <!-- Itera sobre o array selectTasks, atribuindo cada item à variável task,
+    track task.id	Permite ao Angular rastrear os itens pelo id, evitando recriar o DOM desnecessariamente-->
+    @for (task of selectTasks; track task.id) {
+    <li>
+      <app-task [task]="task" (completedTask)="onCompleteTask($event)"/>
+    </li>
+  }
+  </ul>
+</section>

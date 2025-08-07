@@ -1,8 +1,8 @@
 <div>
-  <button (click)="enviarParaPai()">
+  <button [class.active] = "userSelecionado" (click)="enviarParaPai()">
     <img [src]= "imagePath"
-    [alt] = "name">
+    [alt] = "user.name">
     <!-- o [] no atributo faz o valor ser dinâmico, se esta dentro de um tag o {{}} é que deixa dinâmico -->
-    <span>{{ name }}</span>
+    <span>{{ user.name }}</span>
   </button>
 </div>
